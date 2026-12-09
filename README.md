@@ -39,4 +39,6 @@ Path completion uses that same working directory: type `pd.read_csv("temp/` to s
 
 The legacy plugins are adapted under `lua/plugins/legacy-*.lua`. Omarchy theme integration and the existing LazyVim structure remain in place.
 
+Omarchy 4.6's newer defaults are merged in: the remote clipboard (Wayland and tmux buffers, no blocking OSC 52 reads), a transparent lualine middle section, and transparency for the status line and current line. On Omarchy, system tools used here come from `clang` (clangd, clang-format), `chafa`, `python-ipykernel` and the Codex CLI (`omarchy install ai cli codex`).
+
 `<leader>ac`, `<leader>cd`, and `:CodexToggle` show or hide Codex without stopping its process. `Ctrl+q` also hides the window. After exiting Codex or restarting Neovim, opening it runs `codex resume --last` to continue the most recent session in Neovim's working directory (`:pwd`); if none exists, Codex starts a new chat. Inside Codex, use `/resume` to choose an older saved session, `/rename` to give it a recognizable name, or `/new` when you explicitly want a new chat. The resume picker can show sessions from other directories too (use the key shown in its footer); from a shell, `codex resume --all` opens that list directly.
