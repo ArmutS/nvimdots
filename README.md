@@ -42,3 +42,20 @@ The legacy plugins are adapted under `lua/plugins/legacy-*.lua`. Omarchy theme i
 Omarchy 4.6's newer defaults are merged in: the remote clipboard (Wayland and tmux buffers, no blocking OSC 52 reads), a transparent lualine middle section, and transparency for the status line and current line. On Omarchy, system tools used here come from `clang` (clangd, clang-format), `chafa`, `python-ipykernel` and the Codex CLI (`omarchy install ai cli codex`).
 
 `<leader>ac`, `<leader>cd`, and `:CodexToggle` show or hide Codex without stopping its process. `Ctrl+q` also hides the window. After exiting Codex or restarting Neovim, opening it runs `codex resume --last` to continue the most recent session in Neovim's working directory (`:pwd`); if none exists, Codex starts a new chat. Inside Codex, use `/resume` to choose an older saved session, `/rename` to give it a recognizable name, or `/new` when you explicitly want a new chat. The resume picker can show sessions from other directories too (use the key shown in its footer); from a shell, `codex resume --all` opens that list directly.
+
+## Claude Code
+
+[claudecode.nvim](https://github.com/coder/claudecode.nvim) runs Claude Code beside the editor (a right split, 40% wide) and shows its edits as diffs. It needs the `claude` CLI on `PATH`. Everything sits under `<leader>a` (AI), next to Codex's `<leader>ac`:
+
+| Key | Action |
+|---|---|
+| `<leader>aa` / `Ctrl+,` | Toggle Claude (`Ctrl+,` works in every mode, including inside Claude) |
+| `<leader>af` | Focus Claude |
+| `<leader>ar` / `<leader>aR` | Resume a past session / continue the last one |
+| `<leader>am` | Select model |
+| `<leader>ab` | Add the current buffer to the context |
+| `<leader>as` | Send the visual selection; in the file tree, add the file under the cursor |
+| `<leader>ay` / `<leader>an` | Accept ("yes") / reject ("no") Claude's diff |
+| `<leader>aX` | Close all Claude diffs |
+
+Inside the Claude terminal, `Ctrl+q` hides it (as in Codex), `Ctrl+h` moves to the window on the left, and `Ctrl+\ Ctrl+n` leaves terminal mode.
