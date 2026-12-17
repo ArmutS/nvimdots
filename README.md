@@ -23,7 +23,9 @@ Open an `.ipynb` directly, or create one with `:JupynvimOpen new-notebook.ipynb`
 
 Notebook completion and hover use jupynvim's kernel LSP, so start the kernel before requesting suggestions or documentation. Jedi stays enabled for ordinary `.py` files and is excluded from notebook buffers: its position requests on Markdown and output lines otherwise produce out-of-range errors. Notebook buffers therefore do not receive Jedi's static diagnostics or navigation.
 
-Notebook parameter help opens above the cursor when you type `(` or `,`, or enter insert mode inside an existing call. `Ctrl+K` opens signature help in normal and insert modes; `K` keeps its hover behavior. The signature and documentation window is limited to 80 columns and 10 rows; use `Ctrl+F` / `Ctrl+B` to scroll longer documentation. The adapter uses the running kernel's inspection results, so import the function or class first. It does not highlight the active parameter separately.
+When the language server supports signature help, parameter hints appear automatically as you type inside a function call. The popup adjusts its position to fit the screen.
+
+Notebook parameter help opens when you type `(` or `,`, or enter insert mode inside an existing call. `Ctrl+K` opens signature help in normal and insert modes; `K` keeps its hover behavior. The signature and documentation window is limited to 80 columns and 10 rows; use `Ctrl+F` / `Ctrl+B` to scroll longer documentation. The adapter uses the running kernel's inspection results, so import the function or class first. It does not highlight the active parameter separately.
 
 Completion menus prefer the space below the cursor and show at most six rows. Notebook editing centers the cursor near the bottom of the window to leave room for suggestions. Using the mouse wheel in a notebook exits cell editing so scrolling can cross cell boundaries; click a cell and press `i` to edit again.
 
